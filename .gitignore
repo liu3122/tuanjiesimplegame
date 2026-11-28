@@ -77,3 +77,6 @@ Server/simplegame.db*
 __pycache__/
 *.pyc
 .zcode/
+
+# seedream出图参考图工作副本（ASCII名，勿提交）
+/_ref_A*.png
