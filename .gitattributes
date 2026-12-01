@@ -29,3 +29,6 @@ Assets/AssetRaw/**/*.ttf filter=lfs diff=lfs merge=lfs -text
 Assets/AssetRaw/**/*.otf filter=lfs diff=lfs merge=lfs -text
 Assets/AssetRaw/**/*.fbx filter=lfs diff=lfs merge=lfs -text
 Assets/AssetRaw/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+
+# ---- 效果图不进 LFS：是带水印的参考图，不是游戏资产；走普通存储，避免占用 LFS 额度和流量 ----
+generated-images/** -filter -diff -merge text=auto
