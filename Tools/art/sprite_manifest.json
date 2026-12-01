@@ -1,0 +1,19 @@
+[
+  {"src": "generated-images/_素材源/src_bg.jpg", "bg": true, "size": 1080, "colors": 256, "out": ["v2_bg_scene"]},
+  {"src": "generated-images/_素材源/src_banker.jpg", "size": 1024, "out": ["v2_banker"]},
+  {"src": "generated-images/_素材源/src_chests.jpg", "size": 256,
+   "out": ["v2_chest_1", "v2_chest_2", "v2_chest_3", "v2_chest_4", "v2_chest_5", "v2_chest_6"]},
+  {"src": "generated-images/_素材源/src_skills.jpg", "size": 256,
+   "out": ["v2_skill_1", "v2_skill_2", "v2_skill_3", "v2_skill_4", "v2_skill_5", "v2_skill_6", "v2_skill_7", "v2_skill_8", "v2_skill_9"]},
+  {"src": "generated-images/_素材源/src_lobby_icons.jpg", "size": 256,
+   "out": ["v2_lobby_shop", "v2_lobby_bag", "v2_lobby_auction", "v2_lobby_rank", "v2_lobby_daily", "v2_lobby_rush"]},
+  {"src": "generated-images/_素材源/src_func_icons.jpg", "size": 192,
+   "out": ["v2_func_sign", "v2_func_quest", "v2_func_welfare", "v2_func_duel",
+           "v2_func_invite", "v2_func_friend", "v2_func_manor", "v2_func_disclosure"]},
+  {"src": "generated-images/_素材源/src_item_icons.jpg", "size": 192,
+   "out": ["v2_item_1", "v2_item_2", "v2_item_3", "v2_item_4"]},
+  {"src": "generated-images/_素材源/src_misc_icons.jpg", "size": 128,
+   "out": ["v2_ic_share", "v2_ic_video", "v2_ic_copy", "v2_ic_clock",
+           "v2_ic_lock", "v2_ic_check", "v2_ic_hourglass", "v2_ic_plus"]},
+  {"src": "generated-images/_素材源/src_coin_gem.jpg", "size": 192, "out": ["v2_icon_coin", "v2_icon_gem"]}
+]

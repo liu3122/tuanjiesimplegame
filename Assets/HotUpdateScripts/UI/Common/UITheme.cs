@@ -42,6 +42,32 @@ namespace Game.HotUpdate.ChestGame
             { "skill_insight", "open" }, { "skill_price", "open" }, { "skill_free", "open" },
         };
 
+        /// <summary>v2 新美术素材（母版派生版切图，Assets/AssetRaw/UI/v2_*.png），整组归 v2 图集。
+        /// 名单由 Tools/art/make_meta.py 生成（Tools/art/v2_names.txt）；新素材必须同步加进来，
+        /// 否则真机/WebGL 上 PreloadAtlas 不会预热（编辑器不受影响，容易漏测）。</summary>
+        public static readonly string[] V2Sprites =
+        {
+            "v2_badge_star", "v2_badge_trap", "v2_banker", "v2_bar_track", "v2_bg_scene",
+            "v2_btn_back", "v2_btn_blue", "v2_btn_gray", "v2_btn_green", "v2_btn_primary",
+            "v2_btn_round_blue", "v2_btn_round_gray", "v2_btn_round_green", "v2_card", "v2_cell_closed",
+            "v2_cell_open", "v2_chest_1", "v2_chest_2", "v2_chest_3", "v2_chest_4",
+            "v2_chest_5", "v2_chest_6", "v2_close", "v2_func_disclosure", "v2_func_duel",
+            "v2_func_friend", "v2_func_invite", "v2_func_manor", "v2_func_quest", "v2_func_sign",
+            "v2_func_welfare", "v2_ic_check", "v2_ic_clock", "v2_ic_copy", "v2_ic_hourglass",
+            "v2_ic_lock", "v2_ic_plus", "v2_ic_share", "v2_ic_video", "v2_icon_coin",
+            "v2_icon_gem", "v2_item_1", "v2_item_2", "v2_item_3", "v2_item_4",
+            "v2_lobby_auction", "v2_lobby_bag", "v2_lobby_daily", "v2_lobby_rank", "v2_lobby_rush",
+            "v2_lobby_shop", "v2_panel_main", "v2_panel_shadow", "v2_pill_coin", "v2_pill_gem",
+            "v2_ribbon_title", "v2_ring_avatar", "v2_row", "v2_row_selected", "v2_skill_1",
+            "v2_skill_2", "v2_skill_3", "v2_skill_4", "v2_skill_5", "v2_skill_6",
+            "v2_skill_7", "v2_skill_8", "v2_skill_9"
+        };
+
+        static UITheme()
+        {
+            foreach (var n in V2Sprites) _atlasOf[n] = "v2";
+        }
+
         /// <summary>素材所属图集名（未登记的归 common）</summary>
         public static string AtlasOf(string name)
         {
@@ -130,7 +156,14 @@ namespace Game.HotUpdate.ChestGame
             if (_cache.TryGetValue(name, out var s) && s != null) return s;
 #if UNITY_EDITOR
             string path = $"{ResDir}/{name}.png";
-            var tex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            // 优先用导入后的 Sprite：九宫格边框取自 .meta 的 spriteBorder，与真机一致（v2 按钮边框是 64 不是 32）
+            var imported = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (imported != null)
+            {
+                _cache[name] = imported;
+                return imported;
+            }
+            var tex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path); // 回退：贴图不是 Sprite 类型
             if (tex != null)
             {
                 s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect,
