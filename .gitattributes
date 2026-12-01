@@ -1,2 +1,31 @@
 # ProjectSettings.asset：Unity 写 LF，固定为 LF 存储/检出，避免 autocrlf 反复翻转造成幽灵 M
 ProjectSettings/ProjectSettings.asset text eol=lf
+
+# ===================== Git LFS 规则 =====================
+# 哪些文件走 LFS（大文件存储），完整说明见 Docs/开发交接文档.md「Git LFS 规则」。
+# 原则：只管游戏自有的、会反复修改的二进制资源，范围限定在 Assets/AssetRaw/ 下。
+# 不走 LFS：.meta / .json / .prefab 等文本文件；第三方 SDK 和 Packages/ 下的二进制（不会变，进 LFS 只白占额度）。
+# 新增类型时在这里加一行，然后执行 git add --renormalize Assets/AssetRaw。
+# ---- 图片 ----
+Assets/AssetRaw/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.webp filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.gif filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.tga filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.tif filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.tiff filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.psd filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.psb filter=lfs diff=lfs merge=lfs -text
+# ---- 音频 ----
+Assets/AssetRaw/**/*.wav filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.aac filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.flac filter=lfs diff=lfs merge=lfs -text
+# ---- 字体、模型、视频 ----
+Assets/AssetRaw/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.otf filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/AssetRaw/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
